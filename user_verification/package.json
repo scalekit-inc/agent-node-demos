@@ -1,0 +1,17 @@
+{
+  "name": "user-verification-demo",
+  "version": "1.0.0",
+  "description": "Scalekit Agent Auth Quickstart — Node.js",
+  "type": "module",
+  "scripts": {
+    "start": "npx tsx user_verification.ts"
+  },
+  "dependencies": {
+    "@scalekit-sdk/node": "file:../../scalekit-sdk-node",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  }
+}
