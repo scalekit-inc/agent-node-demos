@@ -31,7 +31,7 @@ const scalekit = new ScalekitClient(
 const { positionals } = parseArgs({ allowPositionals: true });
 
 const [userId, connector] = positionals;
-if (!userId || !connector) {
+if (!userId && !connector) {
   console.error("Usage: npx tsx user_verification.ts <userId> <connector>");
   process.exit(1);
 }
@@ -63,9 +63,9 @@ async function main() {
   const state = crypto.randomUUID();
   // Store state in a secure, HTTP-only cookie to validate on callback
 
-  const { link } = await scalekit.actions.getMagicLinkForConnectedAccount({
-    userId,                        // current user id or email
-    connector,                    // e.g. 'gmail'
+  const { link } = await scalekit.actions.getAuthorizationLink({
+    identifier: userId,                        // current user id or email
+    connectionName: connector,                    // e.g. 'gmail'
     userVerifyUrl: `http://localhost:${VERIFY_PORT}/user/verify`,
     state,
   });
