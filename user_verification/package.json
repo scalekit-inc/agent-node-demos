@@ -7,11 +7,11 @@
     "start": "npx tsx user_verification.ts"
   },
   "dependencies": {
-    "@scalekit-sdk/node": "@scalekit-sdk/node@latest",
+    "@scalekit-sdk/node": "^2.5.1",
     "dotenv": "^16.4.7"
   },
   "devDependencies": {
-    "tsx": "^4.19.0",
-    "@types/node": "^22.0.0"
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0"
   }
 }
