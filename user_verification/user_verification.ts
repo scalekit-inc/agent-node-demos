@@ -109,7 +109,20 @@ async function main() {
     server.listen(VERIFY_PORT, "localhost");
   });
 
-  console.log("Verified! Connection is now ACTIVE.");
+  const postVerifyResponse = await scalekit.actions.getOrCreateConnectedAccount({
+    connectionName: connector,
+    identifier: userId,
+  });
+  const postVerifyAccount = postVerifyResponse.connectedAccount!;
+  console.log(
+    `[post-verify] Connected account: ${postVerifyAccount.id}  status=${postVerifyAccount.status}`,
+  );
+
+  if (postVerifyAccount.status === 1) {
+    console.log("Verified! Connection is now ACTIVE.");
+  } else {
+    console.log(`Verification completed, but status is still ${postVerifyAccount.status}.`);
+  }
 }
 
 main().catch((err) => {
