@@ -31,7 +31,7 @@ const scalekit = new ScalekitClient(
 const { positionals } = parseArgs({ allowPositionals: true });
 
 const [userId, connector] = positionals;
-if (!userId || !connector) {
+if (!userId && !connector) {
   console.error("Usage: npx tsx user_verification.ts <userId> <connector>");
   process.exit(1);
 }
@@ -63,9 +63,9 @@ async function main() {
   const state = crypto.randomUUID();
   // Store state in a secure, HTTP-only cookie to validate on callback
 
-  const { link } = await scalekit.actions.getMagicLinkForConnectedAccount({
-    userId,                        // current user id or email
-    connector,                    // e.g. 'gmail'
+  const { link } = await scalekit.actions.getAuthorizationLink({
+    identifier: userId,                        // current user id or email
+    connectionName: connector,                    // e.g. 'gmail'
     userVerifyUrl: `http://localhost:${VERIFY_PORT}/user/verify`,
     state,
   });
@@ -109,7 +109,20 @@ async function main() {
     server.listen(VERIFY_PORT, "localhost");
   });
 
-  console.log("Verified! Connection is now ACTIVE.");
+  const postVerifyResponse = await scalekit.actions.getOrCreateConnectedAccount({
+    connectionName: connector,
+    identifier: userId,
+  });
+  const postVerifyAccount = postVerifyResponse.connectedAccount!;
+  console.log(
+    `[post-verify] Connected account: ${postVerifyAccount.id}  status=${postVerifyAccount.status}`,
+  );
+
+  if (postVerifyAccount.status === 1) {
+    console.log("Verified! Connection is now ACTIVE.");
+  } else {
+    console.log(`Verification completed, but status is still ${postVerifyAccount.status}.`);
+  }
 }
 
 main().catch((err) => {
