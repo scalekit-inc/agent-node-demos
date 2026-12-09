@@ -1,6 +1,6 @@
 # User Verification Demo (Node.js)
 
-This example verifies that a user controls a connector account (for example, Gmail) using Scalekit Agent Auth.
+This example verifies that a user controls a connector account (for example, Gmail) using Scalekit.
 
 ## Prerequisites
 
@@ -10,9 +10,9 @@ This example verifies that a user controls a connector account (for example, Gma
 
 ## Setup
 
-From this directory:
-
 ```bash
+git clone https://github.com/scalekit-inc/agent-node-demos.git
+cd agent-node-demos
 cd user_verification
 npm install
 cp .env.example .env
@@ -23,7 +23,7 @@ Update `.env` with your real values:
 ```env
 SCALEKIT_CLIENT_ID=...
 SCALEKIT_CLIENT_SECRET=...
-SCALEKIT_ENV_URL=https://<your-tenant>.scalekit.dev
+SCALEKIT_ENVIRONMENT_URL=https://<your-tenant>.scalekit.dev
 ```
 
 ## Test the flow

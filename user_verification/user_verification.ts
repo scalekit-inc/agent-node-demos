@@ -1,7 +1,7 @@
 /**
  * Scalekit User Verification — Node.js
  * Uses the EXACT code samples from the docs to validate them:
- * https://docs.scalekit.com/agent-auth/user-verification/
+ * https://docs.scalekit.com/agentkit/user-verification/
  *
  * Usage:
  *   npm install
@@ -20,7 +20,7 @@ import { ScalekitClient } from "@scalekit-sdk/node";
 import crypto from "node:crypto";
 
 const scalekit = new ScalekitClient(
-  process.env.SCALEKIT_ENV_URL!,
+  process.env.SCALEKIT_ENVIRONMENT_URL!,
   process.env.SCALEKIT_CLIENT_ID!,
   process.env.SCALEKIT_CLIENT_SECRET!,
 );
@@ -98,7 +98,7 @@ async function main() {
         });
       console.log('Redirect user to:', postUserVerifyRedirectUrl);
 
-      const redirectUrl = postUserVerifyRedirectUrl || process.env.SCALEKIT_ENV_URL!;
+      const redirectUrl = postUserVerifyRedirectUrl || process.env.SCALEKIT_ENVIRONMENT_URL!;
       res.writeHead(302, { Location: redirectUrl });
       res.end();
 
